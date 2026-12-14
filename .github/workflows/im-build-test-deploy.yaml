@@ -425,7 +425,7 @@ jobs:
       # hostnames come from .envrc, which is loaded either way, and they are the same names im-vm
       # serves, so the comment stays correct now that it points at a different system.
       - name: Comment deployed environment URL
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'deploy') }}
         env:
           APP_URL: ${{ contains(github.repository, 'im-web-client') && env.UI_URL || format('https://{0}', env.API_HOSTNAME) }}
